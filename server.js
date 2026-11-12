@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = 3000;
-const ROOT_DIR = path.join(__dirname, 'one10sports.in');
+const ROOT_DIR = __dirname;
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=UTF-8',
