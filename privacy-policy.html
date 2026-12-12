@@ -11,7 +11,7 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
     <!-- Tailwind CSS -->
@@ -19,54 +19,69 @@
     <script src="js/tailwind-config.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-[#0E1013] text-gray-200 antialiased font-sans selection:bg-[#D4AF37] selection:text-[#0E1013] slat-wall-bg">
+<body class="bg-gray-50 text-gray-800 antialiased font-sans overflow-x-hidden w-full max-w-full">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
     <!-- Header -->
-    <header class="sticky top-0 z-50 header-glass">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <a href="./" class="flex items-center gap-3">
-                    <img src="photos/branding/Main Logo.png" alt="ONE10 Logo" class="w-12 h-12 object-contain rounded-full logo-badge-glow">
-                    <span class="text-2xl font-black font-athletic tracking-wider text-white">
-                        ONE<span class="text-[#D4AF37]">10</span> SPORTS
+    <header class="bg-white shadow-lg sticky top-0 z-50 border-b border-gray-100">
+        <div class="container mx-auto px-4 py-3 md:py-3.5">
+            <div class="flex items-center justify-between gap-4">
+                <a href="./" class="flex items-center space-x-2.5 md:space-x-3 shrink-0" aria-label="ONE10 SPORTS Home">
+                    <div class="p-1 rounded-full bg-white shadow-sm border border-gray-100">
+                        <img src="photos/branding/Main Logo.png" alt="ONE10 Logo" class="w-10 h-10 md:w-12 md:h-12 object-contain rounded-full">
+                    </div>
+                    <span class="text-lg md:text-2xl font-extrabold font-display tracking-tight text-brand-green">
+                        ONE10 <span class="text-gray-900">SPORTS</span>
                     </span>
                 </a>
-                <nav class="hidden lg:flex items-center gap-7">
-                    <a href="./" class="text-sm font-semibold text-gray-300 hover:text-[#D4AF37]">Home</a>
-                    <a href="./#categories" class="text-sm font-semibold text-gray-300 hover:text-[#D4AF37]">Categories</a>
-                    <a href="about.html" class="text-sm font-semibold text-gray-300 hover:text-[#D4AF37]">About</a>
-                    <a href="contact.html" class="text-sm font-semibold text-gray-300 hover:text-[#D4AF37]">Contact</a>
-                </nav>
-                <div>
-                    <a href="https://wa.me/917276915170" target="_blank" class="px-4 py-2.5 rounded-xl btn-gold text-xs font-black uppercase tracking-wider">
-                        WhatsApp: 72769 15170
+                <nav class="hidden lg:flex items-center space-x-7" aria-label="Primary">
+                    <a href="./" class="text-sm font-medium text-gray-700 hover:text-brand-green transition">Home</a>
+                    <a href="./#categories" class="text-sm font-medium text-gray-700 hover:text-brand-green transition">Categories</a>
+                    <a href="about.html" class="text-sm font-medium text-gray-700 hover:text-brand-green transition">About</a>
+                    <a href="contact.html" class="text-sm font-medium text-gray-700 hover:text-brand-green transition">Contact</a>
+                    <a href="https://wa.me/917276915170" target="_blank" rel="noopener noreferrer"
+                       class="bg-green-700 hover:bg-green-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center gap-2 shadow">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Chat on WhatsApp</span>
                     </a>
-                </div>
+                </nav>
+                <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle mobile menu"
+                        class="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-brand-green hover:bg-gray-100">
+                    <i id="menu-icon" class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden lg:hidden mt-3 pb-4 border-t border-gray-200 pt-2">
+                <nav class="flex flex-col space-y-1" aria-label="Mobile Navigation">
+                    <a href="./" class="mobile-nav-link block py-2.5 px-2 text-gray-700 hover:text-brand-green text-sm">Home</a>
+                    <a href="./#categories" class="mobile-nav-link block py-2.5 px-2 text-gray-700 hover:text-brand-green text-sm">Categories</a>
+                    <a href="about.html" class="mobile-nav-link block py-2.5 px-2 text-gray-700 hover:text-brand-green text-sm">About</a>
+                    <a href="contact.html" class="mobile-nav-link block py-2.5 px-2 text-gray-700 hover:text-brand-green text-sm">Contact</a>
+                </nav>
             </div>
         </div>
     </header>
 
-    <main class="py-16">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <main id="main-content" tabindex="-1" class="py-12 md:py-16">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <div>
-                <h1 class="text-3xl sm:text-4xl font-black font-athletic uppercase text-white mb-2">Privacy Policy</h1>
-                <p class="text-gray-400 text-xs">ONE10 SPORTS • Beyond Limits • Beyond Ordinary</p>
+                <h1 class="text-3xl sm:text-4xl font-bold font-display uppercase text-brand-green mb-1">Privacy Policy</h1>
+                <p class="text-gray-600 text-xs font-medium">ONE10 SPORTS • Beyond Limits • Beyond Ordinary</p>
             </div>
 
-            <div class="space-y-6 text-sm text-gray-300 leading-relaxed bg-[#14171D] border border-[#2A303C] p-6 sm:p-10 rounded-2xl">
+            <div class="sport-card space-y-6 text-sm text-gray-700 leading-relaxed p-6 sm:p-10 rounded-2xl">
                 <section class="space-y-2">
-                    <h2 class="text-lg font-bold text-white uppercase font-athletic text-[#D4AF37]">1. Introduction</h2>
+                    <h2 class="text-lg font-bold font-display text-brand-green">1. Introduction</h2>
                     <p>
                         Welcome to ONE10 SPORTS. We value your trust and are committed to protecting your personal information. This Privacy Policy outlines how we collect, handle, and safeguard customer details submitted via our contact forms and communication channels.
                     </p>
                 </section>
 
                 <section class="space-y-2">
-                    <h2 class="text-lg font-bold text-white uppercase font-athletic text-[#D4AF37]">2. Information We Collect</h2>
+                    <h2 class="text-lg font-bold font-display text-brand-green">2. Information We Collect</h2>
                     <p>
                         When you submit an enquiry, place a custom order, or request a bulk quote, we may collect:
                     </p>
-                    <ul class="list-disc pl-5 space-y-1 text-gray-400">
+                    <ul class="list-disc pl-5 space-y-1 text-gray-600">
                         <li>Your Name and Contact Number (Mobile / WhatsApp)</li>
                         <li>Email Address (optional)</li>
                         <li>City and State for delivery coordination</li>
@@ -75,11 +90,11 @@
                 </section>
 
                 <section class="space-y-2">
-                    <h2 class="text-lg font-bold text-white uppercase font-athletic text-[#D4AF37]">3. How We Use Your Information</h2>
+                    <h2 class="text-lg font-bold font-display text-brand-green">3. How We Use Your Information</h2>
                     <p>
                         We use the submitted information strictly to:
                     </p>
-                    <ul class="list-disc pl-5 space-y-1 text-gray-400">
+                    <ul class="list-disc pl-5 space-y-1 text-gray-600">
                         <li>Respond to your product enquiries and provide accurate pricing</li>
                         <li>Coordinate custom teamwear manufacturing, sublimation proofs, and dispatch</li>
                         <li>Deliver customer support via WhatsApp, phone, or email</li>
@@ -87,18 +102,18 @@
                 </section>
 
                 <section class="space-y-2">
-                    <h2 class="text-lg font-bold text-white uppercase font-athletic text-[#D4AF37]">4. Data Protection & Non-Disclosure</h2>
+                    <h2 class="text-lg font-bold font-display text-brand-green">4. Data Protection &amp; Non-Disclosure</h2>
                     <p>
-                        ONE10 SPORTS does not sell, rent, or trade your personal information to third parties. Information is accessed solely by our internal fulfillment and customer coordination team.
+                        We do not sell, rent, or trade your personal contact details with third parties for marketing purposes.
                     </p>
                 </section>
 
                 <section class="space-y-2">
-                    <h2 class="text-lg font-bold text-white uppercase font-athletic text-[#D4AF37]">5. Contact Us</h2>
-                    <p class="text-white">
-                        <strong>ONE10 SPORTS</strong><br>
-                        Email: <a href="mailto:info@one10sports.in" class="text-[#D4AF37]">info@one10sports.in</a><br>
-                        Phone / WhatsApp: <a href="tel:+917276915170" class="text-[#D4AF37]">+91 72769 15170</a>
+                    <h2 class="text-lg font-bold font-display text-brand-green">5. Contact Details</h2>
+                    <p class="text-gray-800">
+                        <strong>ONE10 SPORTS Support</strong><br>
+                        Email: <a href="mailto:info@one10sports.in" class="text-brand-green font-semibold hover:underline">info@one10sports.in</a><br>
+                        Phone &amp; WhatsApp: <a href="tel:+917276915170" class="text-brand-green font-semibold hover:underline">+91 72769 15170</a>
                     </p>
                 </section>
             </div>
@@ -106,15 +121,19 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-[#0B0C0E] border-t border-[#222630] text-gray-400 py-8">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-2">
-            <p>© 2026 ONE10 SPORTS. All rights reserved.</p>
-            <div class="space-x-4">
-                <a href="./" class="hover:text-white">Home</a>
-                <a href="privacy-policy.html" class="text-[#D4AF37]">Privacy Policy</a>
-                <a href="terms-conditions.html" class="hover:text-white">Terms & Conditions</a>
+    <footer class="bg-brand-green text-white py-8" aria-label="Footer">
+        <div class="container mx-auto px-4 text-center text-xs md:text-sm space-y-2">
+            <p>&copy; 2026 ONE10 SPORTS. All rights reserved.</p>
+            <div class="flex flex-wrap justify-center gap-4 text-gray-200">
+                <a href="./" class="hover:text-brand-gold transition">Home</a>
+                <a href="privacy-policy.html" class="text-brand-gold font-semibold">Privacy Policy</a>
+                <a href="terms-conditions.html" class="hover:text-brand-gold transition">Terms &amp; Conditions</a>
+                <a href="shipping-policy.html" class="hover:text-brand-gold transition">Shipping Policy</a>
+                <a href="return-policy.html" class="hover:text-brand-gold transition">Return Policy</a>
             </div>
         </div>
     </footer>
+
+    <script src="js/main.js"></script>
 </body>
 </html>

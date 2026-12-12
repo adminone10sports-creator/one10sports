@@ -1,86 +1,81 @@
 /* ========================================================
    ONE10 SPORTS — OFFICIAL STYLESHEET
-   Brand Colors (Derived from Official 3D Emblem):
-   - Matte Black: #0E1013
-   - Dark Surface: #181B22
-   - Metallic Warm Gold / Brass: #D4AF37
-   - Tennis Volt Lime: #D6E838 / #C7F000
-   - Crisp White: #FFFFFF
+   Matched Reference Color Pattern:
+   - Forest Pitch Green: #2D5016
+   - Championship Gold: #FFD700
+   - Supporting Earth Brown: #8B4513
+   - Light Athletic Canvas: #F9FAFB / #FFFFFF
    Official Tagline: BEYOND LIMITS • BEYOND ORDINARY
    ======================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,800&family=Oswald:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-    --brand-black: #0E1013;
-    --brand-dark: #14171D;
-    --brand-grey: #1C2028;
-    --brand-card: #181B22;
-    --brand-card-hover: #202530;
-    --brand-border: #2A303C;
-    --brand-gold: #D4AF37;
-    --brand-gold-muted: #C5A059;
-    --brand-lime: #D6E838;
-    --brand-white: #FFFFFF;
+    color-scheme: light;
+    accent-color: #2D5016;
+    --brand-green: #2D5016;
+    --brand-green-dark: #1F3A0F;
+    --brand-gold: #FFD700;
+    --brand-gold-hover: #FACC15;
+    --brand-brown: #8B4513;
+    --surface-canvas: #F9FAFB;
+    --surface-card: #FFFFFF;
+    --text-ink: #1F2937;
+    --text-muted: #4B5563;
 }
 
 html {
     scroll-behavior: smooth;
-    background-color: var(--brand-black);
-    color: var(--brand-white);
+    background-color: var(--surface-canvas);
+    color: var(--text-ink);
+    scrollbar-color: #2D5016 #E5E7EB;
 }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #0E1013;
-    color: #E2E4E9;
+    background-color: var(--surface-canvas);
+    color: var(--text-ink);
     overflow-x: hidden;
 }
 
-/* Slat wall subtle background texture */
-.slat-wall-bg {
-    background-color: #0E1013;
-    background-image: repeating-linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0.015) 0px,
-        rgba(255, 255, 255, 0.015) 1px,
-        transparent 1px,
-        transparent 40px
-    );
+::selection {
+    background-color: var(--brand-gold);
+    color: var(--brand-green);
 }
 
-/* Athletic Headings */
-.font-athletic {
-    font-family: 'Oswald', 'Montserrat', sans-serif;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
+/* Athletic Headings (Poppins Display) */
+.font-athletic,
 .font-display {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Poppins', 'Inter', sans-serif;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
+/* Accessible Focus Ring */
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--brand-gold);
+    outline-offset: 2px;
 }
-::-webkit-scrollbar-track {
-    background: #0E1013;
+
+/* Skip Link for Keyboard Users */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background-color: var(--brand-green);
+    color: #FFFFFF;
+    padding: 0.75rem 1.25rem;
+    font-weight: 700;
+    border-radius: 0 0 0.5rem 0;
 }
-::-webkit-scrollbar-thumb {
-    background: #1C2028;
-    border-radius: 4px;
-    border: 1px solid #2A303C;
-}
-::-webkit-scrollbar-thumb:hover {
-    background: #D4AF37;
+.skip-link:focus {
+    left: 0;
 }
 
 /* Hero Slider Styles */
 .hero-slide {
     display: none;
     opacity: 0;
-    transition: opacity 0.7s ease-in-out;
+    transition: opacity 0.6s ease-in-out;
 }
 .hero-slide.active {
     display: block;
@@ -89,81 +84,93 @@ body {
 
 /* Hero Progress Indicators */
 .hero-dot {
-    height: 4px;
-    background-color: rgba(255, 255, 255, 0.2);
+    height: 10px;
+    width: 10px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.55);
     transition: all 0.3s ease;
 }
 .hero-dot.active {
-    background-color: #D4AF37;
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+    width: 28px;
+    background-color: var(--brand-gold);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
 }
 
-/* Card Hover Elevation */
+/* Elevated Light Card Style (Matching Reference Cards) */
 .sport-card {
-    background-color: #181B22;
-    border: 1px solid #2A303C;
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--surface-card);
+    border: 1px solid #F3F4F6;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .sport-card:hover {
-    transform: translateY(-4px);
-    border-color: #D4AF37;
-    box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.7), 0 0 20px rgba(212, 175, 55, 0.2);
+    transform: translateY(-6px);
+    border-color: rgba(45, 80, 22, 0.25);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
 }
 
-/* 3D Circular Logo Frame Effect */
-.logo-badge-glow {
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba(212, 175, 55, 0.25));
-}
-
-/* Gold Metallic Button */
+/* Button Helpers */
 .btn-gold {
-    background: linear-gradient(135deg, #E5C04A 0%, #D4AF37 50%, #B89028 100%);
-    color: #0E1013;
-    font-weight: 800;
-    transition: all 0.25s ease;
+    background-color: var(--brand-gold);
+    color: var(--brand-green);
+    font-weight: 700;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 .btn-gold:hover {
-    background: linear-gradient(135deg, #F0D060 0%, #E5C04A 50%, #C8A030 100%);
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+    background-color: var(--brand-gold-hover);
     transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
-/* Tennis Volt Accent Button */
-.btn-volt {
-    background: linear-gradient(135deg, #E0F53D 0%, #D6E838 50%, #B5C91E 100%);
-    color: #0E1013;
-    font-weight: 800;
-    transition: all 0.25s ease;
-}
-.btn-volt:hover {
-    background: linear-gradient(135deg, #EBF860 0%, #E0F53D 50%, #C8DC25 100%);
-    box-shadow: 0 0 25px rgba(214, 232, 56, 0.4);
-    transform: translateY(-1px);
-}
-
-/* Input Form Controls */
-.form-input-sport {
-    background-color: #12141A;
-    border: 1px solid #2A303C;
+.btn-green {
+    background-color: var(--brand-green);
     color: #FFFFFF;
+    font-weight: 600;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-green:hover {
+    background-color: var(--brand-green-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(45, 80, 22, 0.25);
+}
+
+/* Light Form Controls with Post-Interaction Validation */
+.form-input-sport {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    color: #1F2937;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-input-sport::placeholder {
+    color: #6B7280;
 }
 .form-input-sport:focus {
     outline: none;
-    border-color: #D4AF37;
-    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    border-color: var(--brand-green);
+    box-shadow: 0 0 0 3px rgba(45, 80, 22, 0.15);
 }
-
-/* Sticky Header Glassmorphism */
-.header-glass {
-    background: rgba(14, 16, 19, 0.95);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid #222630;
+.form-input-sport:not([type="range"]):user-invalid {
+    border-color: #DC2626;
+}
+.form-input-sport:not([type="range"]):user-valid {
+    border-color: #15803D;
+}
+textarea.form-input-sport {
+    resize: vertical;
 }
 
 /* Modal Overlay */
 .modal-overlay {
-    background-color: rgba(0, 0, 0, 0.88);
-    backdrop-filter: blur(8px);
+    background-color: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
